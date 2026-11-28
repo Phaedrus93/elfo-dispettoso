@@ -11,13 +11,13 @@
 
 
 [giorno-1]
-AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare e il BARATTOLO DI LUCE: ogni mattina ci metterai dei batuffoli, giorno dopo giorno, si riempirà di colore! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Ti lascio i primi batuffoli!
+AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare e il BARATTOLO DI COLORI: ogni mattina ci metterai i batuffoli del giorno e, giorno dopo giorno, si riempirà di colori! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Ti lascio i primi batuffoli!
 
 [giorno-2]
 RIDI PURE! Ho fatto di testa mia e mi sono messo i guanti sui piedi! Risultato: un mega capitombolo sul tappeto! Mamma e Papà avevano ragione: ascoltare al primo richiamo fa risparmiare tante botte al sedere! Oggi facciamo a gara ad ascoltare al primo colpo? E dopo ricordati di mettere i batuffoli nel Barattolo!
 
 [giorno-3]
-SQUIK-SQUIK! Ieri ho preso questo megafono e ho GRIDATO fortissimo! Ho spaventato Anna e ora ho un mal di gola tremendo, non mi esce più la voce! Al Polo Nord i folletti usano la 'voce di velluto' dolce e calma. Oggi mi aiuti a parlare piano piano come due fate dei boschi? Poi corri a mettere i batuffoli nel Barattolo!
+SQUIK-SQUIK! Ieri ho preso questo megafono e ho GRIDATO fortissimo! Ho spaventato Anna, il tuo peluche preferito, e ora ho un mal di gola tremendo, non mi esce più la voce! Al Polo Nord i folletti usano la 'voce di velluto' dolce e calma. Oggi mi aiuti a parlare piano piano come due fate dei boschi? Poi corri a mettere i batuffoli nel Barattolo!
 
 [giorno-4]
 BLEAH! Stanotte ho provato a dire una parolaccia e la mia lingua è diventata amarissima, come mangiare fango! Ho dovuto mangiare un cucchiaino di marmellata per lavarmi la bocca! Lavinia, tu che sei una bimba gentile, quali sono le tue parole più dolci? Oggi diciamo solo parole che sanno di fragola! Metti i batuffoli nel Barattolo!
@@ -35,13 +35,13 @@ AIUTO, MI GIRA TUTTO! Stanotte ho guardato troppo lo schermo luminoso e i miei o
 BUON 8 DICEMBRE LAVINIA! Oggi è il giorno dell'Albero di Natale! Volevo farti una sorpresa e appendere una pallina, ma mi sono arrotolato nel nastro come un pacchetto regalo! Mi liberi tu? Oggi facciamo brillare tutta la casa di lucine magiche e mettiamo i batuffoli nel Barattolo!
 
 [giorno-9]
-PSST! Guarda che casetta morbida ho costruito con i tuoi cuscini! È la base segreta degli elfi esploratori! Oggi pomeriggio costruiamo un fortino gigante con coperte e cuscini per leggere le storie insieme? Inserisci i battuffolini nel Barattolo!
+PSST! Guarda che casetta morbida ho costruito con i tuoi cuscini! È la base segreta degli elfi esploratori! Oggi pomeriggio costruiamo un fortino gigante con coperte e cuscini per leggere le storie insieme? Inserisci i batuffolini nel Barattolo!
 
 [giorno-10]
-NON DIRMI NIENTE! Ieri mi hanno detto di NO a un tuffo nel tè caldo e ho battuto i piedi così forte che la mia scarpa è decollata come un razzo ed è finita tra le arance! Ahahah, che buffo che sono stato! Quando qualcosa non si può fare, pestare i piedi non serve: basta fare 3 respiri profondi e ridere insieme! Metti tutti i batuffoli nel Barattolo!
+NON DIRMI NIENTE! Ieri mi hanno detto di NO a un tuffo nel tè caldo e ho battuto i piedi così forte che le arance sono schizzate fuori dalla ciotola e sono rotolate dappertutto! Ahahah, che buffo che sono stato! Quando qualcosa non si può fare, pestare i piedi non serve: basta fare 3 grandi soffi lenti, come per raffreddare una tazza calda, e ridere insieme! Metti tutti i batuffoli nel Barattolo!
 
 [giorno-11]
-SORPRESA! Stanotte ho trovato questi tuoi vecchi amici in fondo alla cesta: si sentivano un po' soli, così gli ho organizzato una festa con la corona reale! Erano così contenti di rivederti! I giocattoli che hai già sono tesori magici: oggi giochiamo con loro? Poi metti i batuffoli nel Barattolo!
+SORPRESA! Stanotte ho trovato i tuoi vecchi giochi in fondo alla cesta: erano tutti dimenticati e un po' tristi, così ho fatto una festa per loro, con una tovaglia, un biscottino e le coroncine di carta! Erano felicissimi di rivederti! Anche i giochi vecchi sono tesori magici. Oggi ne scegli uno e giochiamo insieme? Poi metti i batuffoli nel Barattolo!
 
 [giorno-12]
 SPLASH! Che meraviglia il mio idromassaggio di nuvole! Mi sono lavato per bene e ora profumo come un fiore di vaniglia! Fare il bagnetto e lavarsi bene la sera fa fare i sogni più dolci del mondo! Stasera facciamo le bolle insieme nel tuo bagnetto? Metti tutti i batuffoletti nel Barattolo! E c'è una sorpresa: una PALLINA D'ORO con il tuo nome! Appendila all'albero: tornerà da te ad ogni Natale!
@@ -50,19 +50,19 @@ SPLASH! Che meraviglia il mio idromassaggio di nuvole! Mi sono lavato per bene e
 IUUU-HUUUU! Guarda dove sono appeso Lavinia! Ho costruito una funivia volante nel tuo salotto! A volte provare cose nuove fa battere forte il cuore, ma poi che gioia immensa! Oggi fai una cosa coraggiosa che non avevi mai provato? Ricordati i batuffoli nel Barattolo!
 
 [giorno-14]
-BUONGIORNOOO! Ho fatto un incantesimo alla frutta: ora tutti i mandarini ridono insieme a noi! Ti sorridono e ti dicono: mangiaci che siamo dolcissimi e pieni di energia! Oggi regali un bel sorriso a tutte le persone che incontri? Metti i batuffolini nel Barattolo!
+BUONGIORNOOO! Ho fatto un incantesimo alla frutta: ora tutti i mandarini ridono insieme a noi! Ti sorridono e ti dicono: mangiaci che siamo dolcissimi e pieni di energia! Oggi ne mangi uno e regali un bel sorriso a tutte le persone che incontri? Metti i batuffolini nel Barattolo!
 
 [giorno-15]
-CIUF-CIUF! Ho sconfitto il Mostro del Naso Chiuso! Avevo una paura tremenda di questo spruzzino, invece fa solo un solletichino fresco e in un secondo il naso è libero come il vento! Lavinia, tu che sei coraggiosa: quando Mamma e Papà ti fanno lo spray, ricordati che è la spada laser dell'elfo! Metti i batuffoli nel Barattolo!
+CIUF-CIUF! Ho sconfitto il Mostro del Naso Chiuso! Avevo una paura tremenda di questo spruzzino, invece è acqua di mare magica: fa solo un solletichino fresco e il mostro scappa via in un secondo, così il naso è libero come il vento! Lavinia, tu che sei coraggiosa: quando Mamma e Papà ti fanno lo spray, ricordati che è lo spruzzino magico che fa scappare il mostro! Metti i batuffoli nel Barattolo!
 
 [giorno-16]
 AIUTO, SEMBRO UN ISTRICE! Stanotte ho fatto la lotta coi cuscini e stamattina i miei capelli sono tutti arruffati! Tirare forte fa solo bua, mentre spazzolare piano piano con calma è una coccola meravigliosa! Lavinia, tu che hai i capelli da principessa, mi mostri come si fa con dolcezza? Metti i batuffoletti nel Barattolo!
 
 [giorno-17]
-VISITA MEDICA IN CORSO! Stanotte il cavallo aveva una bua alla zampina e gli ho fatto una fasciatura speciale con tanto di cerotto! Sai qual è la cosa che lo ha fatto guarire all'istante? Il bacetto sulla bua! Oggi diamo un super bacio curativo a chi vogliamo bene? Metti tutti i batuffoli nel Barattolo!
+VISITA MEDICA IN CORSO! Stanotte il tuo cavallo preferito aveva una bua alla zampina e gli ho fatto una fasciatura speciale con tanto di cerotto! Sai qual è la cosa che lo ha fatto guarire all'istante? Il bacetto sulla bua! Oggi diamo un super bacio curativo a chi vogliamo bene? Metti tutti i batuffoli nel Barattolo!
 
 [giorno-18]
-BOING! BOING! BOING! Faccio la corsa coi sacchi dentro il tuo calzino preferito! È troppo divertente saltellare per la casa! Oggi facciamo anche noi la gara di salti come i coniglietti delle nevi? Poi metti i batuffoli nel Barattolo! E nel calzino c'è un regalo: il CIONDOLO MAGICO, un pezzetto di Polo Nord da portare sempre con te!
+BOING! BOING! BOING! Faccio la corsa coi sacchi dentro il tuo calzino preferito! È troppo divertente saltellare per la casa! Oggi facciamo anche noi la gara di salti come i coniglietti delle nevi? Poi metti i batuffoli nel Barattolo! E nel calzino c'è un regalo: il CIONDOLO STELLA, un pezzetto di Polo Nord da portare sempre con te!
 
 [giorno-19]
 TI HO DISEGNATA! Guarda che capolavoro ho fatto con i tuoi pastelli! Ho disegnato il tuo super sorriso perché quando sorridi illumini tutta la stanza! Ti piace come ti ho fatta? Oggi fai anche tu un disegno per me o per Mamma e Papà? Metti i batuffoli nel Barattolo!
@@ -71,16 +71,16 @@ TI HO DISEGNATA! Guarda che capolavoro ho fatto con i tuoi pastelli! Ho disegnat
 ALT! ZONA SEGRETA! Ho montato i raggi laser dei folletti acrobati! Per uscire dalla stanza stamattina devi strisciare sotto come una pantera delle nevi senza strappare la carta! Sei pronta per la missione segreta? Metti subito i batuffoli nel Barattolo!
 
 [giorno-21]
-GUARDA LE MIE ALI! Ho fatto l'angelo di neve sul foglio magico! Mancano solo tre giorni alla notte di Natale Lavinia: senti nell'aria il profumo della magia che cresce? Oggi aiutiamo Mamma e Papà a preparare la casa per la grande festa? Porta i batuffoli nel Barattolo!
+GUARDA LE MIE ALI! Ho fatto l'angelo di neve sul foglio magico! Mancano solo tre giorni alla notte di Natale Lavinia: senti nell'aria il profumo della magia che cresce? Oggi diventi un angelo aiutante: con le tue ali invisibili aiuti Mamma e Papà a preparare la casa per la grande festa? Porta i batuffoli nel Barattolo!
 
 [giorno-22]
 IL REGALO PIÙ BELLO! Ho cercato in tutta la casa e ho scoperto una cosa meravigliosa: il tesoro più grande non si compra nei negozi, siete VOI tre insieme! Mamma, Papà e Lavinia! Vi ho preparato una pioggia di cuoricini magici! Oggi vi scambiate un abbraccio gigante a tre? Metti tutti i batuffolini nel Barattolo!
 
 [giorno-23]
-QUASI PRONTO! Stanotte ho preparato la mia mini-slitta: domani notte arriva Babbo Natale con le renne volanti e io salirò con lui sulla grande slitta! Ma tieni gli occhi ben aperti domani mattina sotto l'albero: Babbo Natale porterà una pergamena d'oro solenne proprio per te! Babbo Natale volerà sopra il mare Adriatico e le luci di Civitanova: la nostra casa si vede da lontano! Sei pronta per la notte più magica dell'anno? Metti i batuffoli nel Barattolo, ormai è quasi pieno!
+QUASI PRONTO! Stanotte ho preparato la mia mini-slitta: domani notte arriva Babbo Natale con le renne volanti e io salirò con lui sulla grande slitta! Babbo Natale ha una sorpresa per te: una pergamena d'oro che troverai la mattina di Natale! Intanto mi aiuti a preparare un disegno per lui? Volerà sopra il mare Adriatico e le luci di Civitanova: la nostra casa si vede da lontano! Metti i batuffoli nel Barattolo, ormai è quasi pieno!
 
 [giorno-24]
-LAVINIA, SCIOGLI IL FIOCCO ROSSO! Guarda cosa tengo stretto tra le mie braccia: è il tuo GRAN DIPLOMA D'ONORE DI SUPER AIUTANTE MAGICA DEL POLO NORD firmato da Babbo Natale in persona! Hai riempito il Barattolo di luce e scoperto tutti i miei segreti! Leggilo con Mamma e Papà e appendilo in cameretta con orgoglio! Metti gli ultimi batuffoli nel Barattolo: ora è pieno di colori natalizi! Le foto di tutte le nostre avventure diventeranno un libro tutto tuo! Io torno a casa con le renne, ma sarò sempre nel tuo cuore! BUON NATALE AMICA MIA!
+BUONGIORNO LAVINIA! Oggi è la Vigilia: stanotte Babbo Natale arriva con le renne, mi prende sulla sua slitta e io torno a casa con la mia valigia! Hai scoperto tutti i miei segreti: metti gli ultimi batuffoli, ora il Barattolo è pieno di colori natalizi! Stasera lasciamo latte e biscotti per Babbo Natale e carote per le renne. Domani mattina sotto l'albero troverai i regali e una pergamena d'oro con un fiocco rosso: è il tuo GRAN DIPLOMA di SUPER AIUTANTE MAGICA, firmato da Babbo Natale in persona! Le foto delle nostre avventure diventeranno un libro tutto tuo! Io sarò sempre nel tuo cuore! BUON NATALE AMICA MIA!
 
 [sos-1]
 CRUNCH! Cercavo le gocce di cioccolato e sono rimasto incastrato! Tirami fuori tu per le caviglie!
