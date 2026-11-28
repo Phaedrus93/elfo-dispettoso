@@ -7,12 +7,14 @@
 #  - Le righe che iniziano con # sono commenti e non vengono stampate.
 #  - Salva il file con codifica UTF-8 (accenti e apostrofi restano corretti).
 #  - Se manca un biglietto o resta vuoto, la pagina usa il testo originale incorporato.
+#  - Se in pagina hai collegato questo file, le correzioni fatte sui biglietti si salvano qui in automatico.
+
 
 [giorno-1]
 AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare e il BARATTOLO DI LUCE: ogni mattina ci metterai dei batuffoli, giorno dopo giorno, si riempirà di colore! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Ti lascio i primi batuffoli!
 
 [giorno-2]
-RIDI PURE! Ho fatto di testa mia e mi sono messo i guanti sui piedi! Risultato: un mega capitombolo sul tappeto! Mamma e Papà avevano ragione: ascoltare al primo richiamo fa risparmiare tante botte al sedere! Oggi facciamo a gara ad ascoltare al primo colpo? E dopo ricordati di mettere la stellina numero 2 nel Barattolo!
+RIDI PURE! Ho fatto di testa mia e mi sono messo i guanti sui piedi! Risultato: un mega capitombolo sul tappeto! Mamma e Papà avevano ragione: ascoltare al primo richiamo fa risparmiare tante botte al sedere! Oggi facciamo a gara ad ascoltare al primo colpo? E dopo ricordati di mettere i batuffoli nel Barattolo!
 
 [giorno-3]
 SQUIK-SQUIK! Ieri ho preso questo megafono e ho GRIDATO fortissimo! Ho spaventato Orsetto e ora ho un mal di gola tremendo, non mi esce più la voce! Al Polo Nord i folletti usano la 'voce di velluto' dolce e calma. Oggi mi aiuti a parlare piano piano come due fate dei boschi? Poi corri a mettere la stellina numero 3 nel Barattolo!
