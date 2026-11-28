@@ -90,6 +90,11 @@
         .xtitle { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--xc2); font-size: 4.3cqw; margin-top: 2cqw; flex: none; }
         .xtext { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 1.5cqw 9cqw 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .xtext p { margin: 0; font-family: 'Patrick Hand', cursive; line-height: 1.26; text-align: center; color: #1F2937; }
+        /* Modifica testi (solo anteprima a schermo, mai in stampa) */
+        #screen-preview-box .xtext p[contenteditable] { cursor: text; border-radius: 6px; outline: 2px dashed transparent; outline-offset: 3px; transition: outline-color .15s, background .15s; }
+        #screen-preview-box .xtext p[contenteditable]:hover { outline-color: #FCA5A5; }
+        #screen-preview-box .xtext p[contenteditable]:focus { outline: 2px solid #B91C1C; background: #FFFBEB; }
+        #screen-preview-box .xcell.edited .xtext p[contenteditable] { outline-color: #FCD34D; }
         .xfoot { flex: none; padding: 1cqw 0 5cqw; display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
         .xsign { font-family: 'Patrick Hand', cursive; font-size: 5.2cqw; color: var(--xc1); line-height: 1; }
         .xstars { font-size: 3.3cqw; line-height: 1; white-space: nowrap; display: flex; }
@@ -630,6 +635,13 @@
                             </div>
                         </div>
 
+                        <div id="ticket-edit-bar" class="hidden mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="text-[11px] text-amber-900"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> <strong>Correggi i testi:</strong> clicca sul testo di un biglietto e scrivi: la stampa usa subito la versione corretta (le correzioni restano in questo browser). I testi "ufficiali" stanno nel file <code>biglietti.txt</code> accanto alla pagina: per renderle definitive scarica il file aggiornato e sostituiscilo. <span id="ticket-edit-count" class="font-bold"></span> <span id="ticket-file-status" class="italic"></span></div>
+                            <div class="flex flex-wrap gap-2 shrink-0">
+                                <button type="button" onclick="downloadNotesTxt()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-600 text-white hover:bg-amber-700 cursor-pointer">Scarica biglietti.txt</button>
+                                <button type="button" onclick="resetTicketEdits()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">Annulla mie correzioni</button>
+                            </div>
+                        </div>
                         <div id="screen-preview-box" class="bg-gray-50 border rounded-2xl p-4 sm:p-6 min-h-[300px]"></div>
                     </div>
                 </div>
@@ -790,8 +802,74 @@
             checkedPrep: [],
             activeTab: 'stories',
             currentActFilter: 'all',
-            activePreview: 'cards'
+            activePreview: 'cards',
+            noteEdits: {}
         };
+        // Testi originali dei biglietti (per poter ripristinare)
+        const ORIG_NOTES = {};
+        DAYS.forEach(d => { ORIG_NOTES['d' + d.day] = d.note; });
+        SOS_SCENES.forEach(s => { ORIG_NOTES[s.id] = s.note; });
+        // File esterno dei testi: biglietti.txt (accanto alla pagina)
+        const NOTES_FILE = 'biglietti.txt';
+        let notesFileStatus = 'embedded';
+        function noteKeyFromFile(k) {
+            const m = /^giorno-(\d+)$/.exec(k);
+            return m ? 'd' + m[1] : k;
+        }
+        function noteKeyToFile(k) {
+            const m = /^d(\d+)$/.exec(k);
+            return m ? 'giorno-' + m[1] : k;
+        }
+        function parseNotesTxt(txt) {
+            const out = {};
+            let key = null, buf = [];
+            const flush = () => {
+                if (key) { const s = buf.filter(Boolean).join(' ').replace(/ {2,}/g, ' ').trim(); if (s) out[key] = s; }
+            };
+            txt.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(line => {
+                const m = line.match(/^\s*\[([^\]]+)\]\s*$/);
+                if (m) { flush(); key = noteKeyFromFile(m[1].trim().toLowerCase()); buf = []; }
+                else if (key && !/^\s*#/.test(line)) buf.push(line.trim());
+            });
+            flush();
+            return out;
+        }
+        async function loadNotesFile() {
+            try {
+                const res = await fetch(NOTES_FILE, { cache: 'no-cache' });
+                if (!res.ok) throw new Error('http ' + res.status);
+                const parsed = parseNotesTxt(await res.text());
+                let n = 0;
+                Object.keys(parsed).forEach(k => { if (k in ORIG_NOTES) { ORIG_NOTES[k] = parsed[k]; n++; } });
+                notesFileStatus = n ? 'file' : 'embedded';
+            } catch (e) {
+                notesFileStatus = 'embedded';
+            }
+        }
+        function buildNotesTxt() {
+            let s = '# BIGLIETTI DI PASTICCIO - testi per la stampa\n# Righe [giorno-N] / [sos-N] = inizio biglietto. {ELF} = nome dell\'elfo. Righe con # = commenti. Salva in UTF-8.\n';
+            DAYS.forEach(d => { s += '\n[' + noteKeyToFile('d' + d.day) + ']\n' + d.note + '\n'; });
+            SOS_SCENES.forEach(x => { s += '\n[' + x.id + ']\n' + x.note + '\n'; });
+            return s;
+        }
+        function downloadNotesTxt() {
+            try {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([buildNotesTxt()], { type: 'text/plain;charset=utf-8' }));
+                a.download = NOTES_FILE;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+                showToast('biglietti.txt scaricato: sostituiscilo nella cartella del sito', 'save');
+            } catch (e) {
+                showToast('Download non riuscito', 'warning');
+            }
+        }
+        function applyNoteEdits() {
+            DAYS.forEach(d => { const k = 'd' + d.day; d.note = (state.noteEdits && state.noteEdits[k] != null) ? state.noteEdits[k] : ORIG_NOTES[k]; });
+            SOS_SCENES.forEach(s => { s.note = (state.noteEdits && state.noteEdits[s.id] != null) ? state.noteEdits[s.id] : ORIG_NOTES[s.id]; });
+        }
         let photos = {};
 
         // LOAD FROM LOCALSTORAGE
@@ -805,6 +883,9 @@
             } catch(e) {
                 console.warn('LocalStorage error:', e);
             }
+            if (!state.noteEdits || typeof state.noteEdits !== 'object') state.noteEdits = {};
+            Object.keys(state.noteEdits).forEach(k => { if (!(k in ORIG_NOTES) || state.noteEdits[k] === ORIG_NOTES[k]) delete state.noteEdits[k]; });
+            applyNoteEdits();
             const input = document.getElementById('elf-name-input');
             if (input) input.value = state.elfName || 'Pasticcio';
         }
@@ -1092,7 +1173,7 @@
         }
         function exportBackup() {
             try {
-                const data = { app: 'elfo-lavinia', version: 1, state: { elfName: state.elfName, completedDays: state.completedDays, checkedPrep: state.checkedPrep }, photos: photos };
+                const data = { app: 'elfo-lavinia', version: 1, state: { elfName: state.elfName, completedDays: state.completedDays, checkedPrep: state.checkedPrep, noteEdits: state.noteEdits }, photos: photos };
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
                 a.download = 'backup-elfo-lavinia-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -1114,6 +1195,8 @@
                     const d = JSON.parse(r.result);
                     if (d.app !== 'elfo-lavinia') throw new Error('formato');
                     state = { ...state, ...d.state };
+                    if (!state.noteEdits || typeof state.noteEdits !== 'object') state.noteEdits = {};
+                    applyNoteEdits();
                     saveState();
                     for (const k of Object.keys(d.photos || {})) {
                         photos[k] = d.photos[k];
@@ -1364,19 +1447,21 @@
         }
 
         // BIGLIETTO NATALIZIO: solo il testo per Lavinia, niente istruzioni per i genitori
+        function ticketFs(len) {
+            return len <= 130 ? 7 : len <= 260 ? 5.9 : len <= 340 ? 5.3 : len <= 420 ? 4.9 : len <= 480 ? 4.5 : 4.2;
+        }
         function ticketHtml(t) {
-            const len = t.note.length;
-            const fs = len <= 130 ? 7 : len <= 260 ? 5.9 : len <= 340 ? 5.3 : len <= 420 ? 4.9 : len <= 480 ? 4.5 : 4.2;
+            const fs = ticketFs(t.note.length);
             const stars = t.stars
                 ? '<div class="xstars" aria-hidden="true">' + ICON('star').repeat(t.stars) + ICON('star-o').repeat(24 - t.stars) + '</div>'
                 : '';
-            return '<div class="xcell"><div class="xcard' + (t.sos ? ' sos' : '') + '">'
+            return '<div class="xcell' + (t.key in (state.noteEdits || {}) ? ' edited' : '') + '"><div class="xcard' + (t.sos ? ' sos' : '') + '">'
                 + '<div class="xstripe"></div>'
                 + '<div class="xhead"><span class="xdeco">' + ICON(t.deco[0]) + '</span>'
                 + '<div class="xbadge"><b>' + t.num + '</b><small>' + t.label + '</small></div>'
                 + '<span class="xdeco">' + ICON(t.deco[1]) + '</span></div>'
                 + '<div class="xtitle">' + t.title + '</div>'
-                + '<div class="xtext"><p style="font-size:' + fs + 'cqw">' + t.note + '</p></div>'
+                + '<div class="xtext"><p data-note-key="' + t.key + '" style="font-size:' + fs + 'cqw">' + t.note + '</p></div>'
                 + '<div class="xfoot"><div class="xsign">con tanta magia, ' + getElfName() + ' ' + ICON('elf') + '</div>' + stars + '</div>'
                 + '</div></div>';
         }
@@ -1390,20 +1475,25 @@
         }
 
         // RENDER PRINT SHEETS & PREVIEWS (TAB 5)
-        function renderAllPrintSheets() {
+        function renderTicketGrids() {
             // 1. BIGLIETTI DEI 24 GIORNI (solo la lettera per Lavinia)
             document.getElementById('print-cards-grid').innerHTML = ticketPages(DAYS.map(d => ({
                 num: String(d.day), label: 'DICEMBRE', deco: ['tree', 'gift'],
                 title: TAPPE[d.day] ? ICON('sparkle') + ' Oggi è un giorno speciale! ' + ICON('sparkle') : 'Una lettera da ' + getElfName(),
-                note: applyElf(d.note), stars: d.day, sos: false
+                key: 'd' + d.day, note: applyElf(d.note), stars: d.day, sos: false
             })));
 
             // 2. BIGLIETTI EXTRA (15 SCENE DI RISERVA)
             document.getElementById('print-sos-cards-grid').innerHTML = ticketPages(SOS_SCENES.map((x, i) => ({
                 num: ICON('bolt'), label: 'EXTRA', deco: ['star', 'snow'],
                 title: 'Una sorpresa da ' + getElfName(),
-                note: applyElf(x.note), stars: 0, sos: true
+                key: x.id, note: applyElf(x.note), stars: 0, sos: true
             })));
+
+        }
+
+        function renderAllPrintSheets() {
+            renderTicketGrids();
 
             // 3. STORYBOOK PAGES (con foto)
             renderBookPages();
@@ -1421,6 +1511,8 @@
             if (btn) btn.className = 'prev-btn text-xs font-bold px-3 py-1 rounded-xl bg-xmas-red text-white cursor-pointer';
 
             const box = document.getElementById('screen-preview-box');
+            const editBar = document.getElementById('ticket-edit-bar');
+            if (editBar) editBar.classList.toggle('hidden', !(type === 'cards' || type === 'sos-cards'));
             if (type === 'cards') {
                 box.innerHTML = document.getElementById('print-cards-grid').innerHTML;
             } else if (type === 'sos-cards') {
@@ -1434,7 +1526,89 @@
             } else if (type === 'diploma') {
                 box.innerHTML = document.getElementById('print-sheet-diploma').innerHTML;
             }
+            if (type === 'cards' || type === 'sos-cards') {
+                box.querySelectorAll('.xtext p[data-note-key]').forEach(p => {
+                    p.contentEditable = 'true';
+                    p.spellcheck = true;
+                    p.lang = 'it';
+                    p.title = 'Clicca per correggere il testo';
+                });
+            }
+            updateTicketEditCount();
         }
+
+        // MODIFICA VELOCE DEI TESTI DEI BIGLIETTI (anteprima Tab 5)
+        function updateTicketEditCount() {
+            const el = document.getElementById('ticket-edit-count');
+            if (!el) return;
+            const n = Object.keys(state.noteEdits || {}).length;
+            el.textContent = n ? '(' + n + (n === 1 ? ' biglietto modificato' : ' biglietti modificati') + ')' : '';
+            const st = document.getElementById('ticket-file-status');
+            if (st) st.textContent = notesFileStatus === 'file' ? '· Testi letti da biglietti.txt' : '· biglietti.txt non letto: uso i testi incorporati';
+        }
+        function ticketNoteToStored(text) {
+            // il nome dell'elfo torna a essere {ELF}, così cambiarlo in alto continua a funzionare
+            const name = getElfName();
+            let s = text.replace(/\u00a0/g, ' ').replace(/\s*\n+\s*/g, ' ').replace(/ {2,}/g, ' ').trim();
+            if (name.length >= 3) s = s.split(name).join('{ELF}');
+            return s;
+        }
+        function saveTicketEdit(p) {
+            const key = p.getAttribute('data-note-key');
+            const stored = ticketNoteToStored(p.innerText);
+            if (!stored) return;
+            if (stored === ORIG_NOTES[key]) delete state.noteEdits[key];
+            else state.noteEdits[key] = stored;
+            applyNoteEdits();
+            saveState();
+            const cell = p.closest('.xcell');
+            if (cell) cell.classList.toggle('edited', key in state.noteEdits);
+            updateTicketEditCount();
+        }
+        function resetTicketEdits() {
+            const n = Object.keys(state.noteEdits || {}).length;
+            if (!n) { showToast('Nessun testo modificato', 'sparkle'); return; }
+            if (!confirm('Annullare le correzioni fatte in questo browser su ' + n + (n === 1 ? ' biglietto' : ' biglietti') + '? Tornano i testi di biglietti.txt.')) return;
+            state.noteEdits = {};
+            applyNoteEdits();
+            saveState();
+            renderDaysGrid();
+            renderCheatSheetTable();
+            renderSosScenes();
+            renderTicketGrids();
+            switchPreview(state.activePreview);
+            showToast('Correzioni annullate', 'check');
+        }
+        document.addEventListener('input', (e) => {
+            const p = e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]');
+            if (!p) return;
+            p.style.fontSize = ticketFs(p.innerText.length) + 'cqw';
+            saveTicketEdit(p);
+            renderTicketGrids();
+        });
+        document.addEventListener('focusout', (e) => {
+            const p = e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]');
+            if (!p) return;
+            const key = p.getAttribute('data-note-key');
+            const d = DAYS.find(x => 'd' + x.day === key) || SOS_SCENES.find(x => x.id === key);
+            if (d) p.textContent = applyElf(d.note); // normalizza il testo mostrato
+            renderDaysGrid();
+            renderCheatSheetTable();
+            renderSosScenes();
+        });
+        document.addEventListener('paste', (e) => {
+            const p = e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]');
+            if (!p) return;
+            e.preventDefault();
+            const txt = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s*\n+\s*/g, ' ');
+            document.execCommand('insertText', false, txt);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]')) {
+                e.preventDefault();
+                e.target.blur();
+            }
+        });
 
         // TRIGGER PRINT WITH COMPLETE SCREEN UI SUPPRESSION
         function triggerPrint(mode) {
@@ -1467,7 +1641,8 @@
         });
 
         // INITIALIZATION
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadNotesFile();
             loadState();
 
             const nameInput = document.getElementById('elf-name-input');

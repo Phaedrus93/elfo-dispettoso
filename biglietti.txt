@@ -1,0 +1,126 @@
+# BIGLIETTI DI PASTICCIO - testi per la stampa
+#
+# Come si modifica:
+#  - Ogni biglietto inizia con una riga tra parentesi quadre: [giorno-1] ... [giorno-24], [sos-1] ... [sos-15]
+#  - Sotto la riga scrivi il testo del biglietto (puo' andare a capo, viene unito in un solo paragrafo).
+#  - Scrivi {ELF} dove deve comparire il nome dell'elfo (Pasticcio o quello scelto nella pagina).
+#  - Le righe che iniziano con # sono commenti e non vengono stampate.
+#  - Salva il file con codifica UTF-8 (accenti e apostrofi restano corretti).
+#  - Se manca un biglietto o resta vuoto, la pagina usa il testo originale incorporato.
+
+[giorno-1]
+AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare insieme e il BARATTOLO DI LUCE: ogni mattina ci metterai una stellina e, giorno dopo giorno, si riempirà di luce! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Metti subito la stellina numero 1 nel Barattolo!
+
+[giorno-2]
+RIDI PURE! Ho fatto di testa mia e mi sono messo i guanti sui piedi! Risultato: un mega capitombolo sul tappeto! Mamma e Papà avevano ragione: ascoltare al primo richiamo fa risparmiare tante botte al sedere! Oggi facciamo a gara ad ascoltare al primo colpo? E dopo ricordati di mettere la stellina numero 2 nel Barattolo!
+
+[giorno-3]
+SQUIK-SQUIK! Ieri ho preso questo megafono e ho GRIDATO fortissimo! Ho spaventato Orsetto e ora ho un mal di gola tremendo, non mi esce più la voce! Al Polo Nord i folletti usano la 'voce di velluto' dolce e calma. Oggi mi aiuti a parlare piano piano come due fate dei boschi? Poi corri a mettere la stellina numero 3 nel Barattolo!
+
+[giorno-4]
+BLEAH! Stanotte ho provato a dire una parolaccia e la mia lingua è diventata amarissima, come mangiare fango! Ho dovuto mangiare un cucchiaino di marmellata per lavarmi la bocca! Lavinia, tu che sei una bimba gentile, quali sono le tue parole più dolci? Oggi diciamo solo parole che sanno di fragola! Metti la stellina numero 4 nel Barattolo!
+
+[giorno-5]
+WROOOOM! Guardami Lavinia, sono il campione di sci del Polo Nord! Ho trasformato la carta igienica nella pista delle Olimpiadi Polari! Sei pronta a sciare anche tu stamattina verso la colazione? Dopo fai tintinnare la stellina numero 5 nel Barattolo!
+
+[giorno-6]
+OHI OHI OHI... la mia pancina! Non ho saputo dire basta e ho mangiato troppi zuccheri di notte! Ora la mia pancia brontola come un orso arrabbiato! Meno male che la frutta fresca è la vera medicina magica! Oggi mi prometti che mangiamo cose buone e sane che danno superpoteri? Metti la stellina numero 6 nel Barattolo! E guarda sul tavolo: le renne ti hanno mandato il CAMPANELLINO DELLA SLITTA! Legalo al fiocco del Barattolo: se lo suoni, io ti sento fin dal Polo Nord!
+
+[giorno-7]
+AIUTO, MI GIRA TUTTO! Stanotte ho guardato troppo lo schermo luminoso e i miei occhi sono diventati a spirale! Non riuscivo nemmeno a vedere dove mettevo i piedi! Ho aperto il tuo libro preferito: che meraviglia i colori veri della carta! Oggi leggiamo una storia insieme sul divano senza nessun cellulare acceso? Metti la stellina numero 7 nel Barattolo!
+
+[giorno-8]
+BUON 8 DICEMBRE LAVINIA! Oggi è il giorno dell'Albero di Natale! Volevo farti una sorpresa e appendere la prima pallina, ma mi sono arrotolato nel nastro come un pacchetto regalo! Mi liberi tu? Oggi facciamo brillare tutta la casa di lucine magiche e mettiamo la stellina numero 8 nel Barattolo!
+
+[giorno-9]
+PSST! Guarda che casetta morbida ho costruito con i tuoi cuscini! È la base segreta degli elfi esploratori! Oggi pomeriggio costruiamo un fortino gigante con coperte e cuscini per leggere le storie insieme? Metti la stellina numero 9 nel Barattolo!
+
+[giorno-10]
+NON DIRMI NIENTE! Ieri mi hanno detto di NO a un tuffo nel tè caldo e ho battuto i piedi così forte che la mia scarpa è decollata come un razzo ed è finita tra le arance! Ahahah, che buffo che sono stato! Quando qualcosa non si può fare, pestare i piedi non serve: basta fare 3 respiri profondi e ridere insieme! Metti la stellina numero 10 nel Barattolo!
+
+[giorno-11]
+SORPRESA! Stanotte ho trovato questi tuoi vecchi amici in fondo alla cesta: si sentivano un po' soli, così gli ho organizzato una festa con la corona reale! Erano così contenti di rivederti! I giocattoli che hai già sono tesori magici: oggi giochiamo con loro? Poi metti la stellina numero 11 nel Barattolo!
+
+[giorno-12]
+SPLASH! Che meraviglia il mio idromassaggio di nuvole! Mi sono lavato per bene e ora profumo come un fiore di vaniglia! Fare il bagnetto e lavarsi bene la sera fa fare i sogni più dolci del mondo! Stasera facciamo le bolle insieme nel tuo bagnetto? Metti la stellina numero 12 nel Barattolo! E c'è una sorpresa: una PALLINA D'ORO con il tuo nome! Appendila all'albero: tornerà ogni Natale!
+
+[giorno-13]
+IUUU-HUUUU! Guarda dove sono appeso Lavinia! Ho costruito una funivia volante nel tuo salotto! A volte provare cose nuove fa battere forte il cuore, ma poi che gioia immensa! Oggi fai una cosa coraggiosa che non avevi mai provato? Metti la stellina numero 13 nel Barattolo!
+
+[giorno-14]
+BUONGIORNOOO! Ho fatto un incantesimo alla frutta: ora tutti i mandarini ridono insieme a noi! Ti sorridono e ti dicono: mangiaci che siamo dolcissimi e pieni di energia! Oggi regali un bel sorriso a tutte le persone che incontri? Metti la stellina numero 14 nel Barattolo!
+
+[giorno-15]
+CIUF-CIUF! Ho sconfitto il Mostro del Naso Chiuso! Avevo una paura tremenda di questo spruzzino, invece fa solo un solletichino fresco e in un secondo il naso è libero come il vento! Lavinia, tu che sei coraggiosa: quando Mamma e Papà ti fanno lo spray, ricordati che è la spada laser dell'elfo! Metti la stellina numero 15 nel Barattolo!
+
+[giorno-16]
+AIUTO, SEMBRO UN ISTRICE! Stanotte ho fatto la lotta coi cuscini e stamattina i miei capelli sono tutti arruffati! Tirare forte fa solo bua, mentre spazzolare piano piano con calma è una coccola meravigliosa! Lavinia, tu che hai i capelli da principessa, mi mostri come si fa con dolcezza? Metti la stellina numero 16 nel Barattolo!
+
+[giorno-17]
+VISITA MEDICA IN CORSO! Stanotte Orsetto aveva una bua alla zampina e gli ho fatto una fasciatura speciale con tanto di cerotto! Sai qual è la cosa che lo ha fatto guarire all'istante? Il bacetto sulla bua! Oggi diamo un super bacio curativo a chi vogliamo bene? Metti la stellina numero 17 nel Barattolo!
+
+[giorno-18]
+BOING! BOING! BOING! Faccio la corsa coi sacchi dentro il tuo calzino preferito! È troppo divertente saltellare per la casa! Oggi facciamo anche noi la gara di salti come i coniglietti delle nevi? Poi metti la stellina numero 18 nel Barattolo! E nel calzino c'è un regalo: il CIONDOLO STELLA, un pezzetto di Polo Nord da portare sempre con te!
+
+[giorno-19]
+TI HO DISEGNATA IO! Guarda che capolavoro ho fatto con i tuoi pastelli! Ho disegnato il tuo super sorriso perché quando sorridi illumini tutta la stanza! Ti piace come ti ho fatta? Oggi fai anche tu un disegno per me o per Mamma e Papà? Metti la stellina numero 19 nel Barattolo!
+
+[giorno-20]
+ALT! ZONA SEGRETA! Ho montato i raggi laser dei folletti acrobati! Per uscire dalla stanza stamattina devi strisciare sotto come una pantera delle nevi senza strappare la carta! Sei pronta per la missione segreta? Metti la stellina numero 20 nel Barattolo!
+
+[giorno-21]
+GUARDA LE MIE ALI! Ho fatto l'angelo di neve sul foglio magico! Mancano solo tre giorni alla notte di Natale Lavinia: senti nell'aria il profumo della magia che cresce? Oggi aiutiamo Mamma e Papà a preparare la casa per la grande festa? Metti la stellina numero 21 nel Barattolo!
+
+[giorno-22]
+IL REGALO PIÙ BELLO! Ho cercato in tutta la casa e ho scoperto una cosa meravigliosa: il tesoro più grande non si compra nei negozi, siete VOI tre insieme! Mamma, Papà e Lavinia! Vi ho preparato una pioggia di cuoricini magici! Oggi ci scambiamo un abbraccio gigante a tre? Metti la stellina numero 22 nel Barattolo!
+
+[giorno-23]
+QUASI PRONTO! Stanotte ho preparato la mia mini-slitta: domani notte arriva Babbo Natale con le renne volanti e io salirò con lui sulla grande slitta! Ma tieni gli occhi ben aperti domani mattina sotto l'albero: Babbo Natale porterà una pergamena d'oro solenne proprio per te! Babbo Natale volerà sopra il mare Adriatico e le luci di Civitanova: la nostra casa si vede da lontano! Sei pronta per la notte più magica dell'anno? Metti la stellina numero 23 nel Barattolo!
+
+[giorno-24]
+LAVINIA, SCIOGLI IL FIOCCO ROSSO! Guarda cosa tengo stretto tra le mie braccia: è il tuo GRAN DIPLOMA D'ONORE DI SUPER AIUTANTE MAGICA DEL POLO NORD firmato da Babbo Natale in persona! Hai riempito il Barattolo di luce e scoperto tutti i miei segreti! Leggilo con Mamma e Papà e appendilo in cameretta con orgoglio! Metti la 24ª e ultima stellina nel Barattolo: ora è pieno di luce! Le foto di tutte le nostre avventure diventeranno un libro tutto tuo! Io torno a casa con le renne, ma sarò sempre nel tuo cuore! BUON NATALE AMICA MIA!
+
+[sos-1]
+CRUNCH! Cercavo le gocce di cioccolato e sono rimasto incastrato! Tirami fuori tu per le caviglie!
+
+[sos-2]
+Zzz... questo letto di fazzoletti è più morbido delle nuvole del Polo Nord! Non fare rumore, dormo ancora 5 minuti!
+
+[sos-3]
+Uno, due, tre... mi alleno per diventare forte come una renna! Oggi facciamo ginnastica insieme?
+
+[sos-4]
+Cucù! Riuscirai a trovarmi in mezzo a tutti questi amici pelosi? Oggi giochiamo a nascondino!
+
+[sos-5]
+Ho aspettato che si raffreddasse il latte, ma poi mi è venuto sonno! Buongiorno principessa!
+
+[sos-6]
+Brrr! Stanotte c'era uno spiffero gelido e mi sono fatto un cappotto su misura! Mi aiuti a srotolarlo?
+
+[sos-7]
+Volevo venire a scuola con te stamattina! Ma poi mi sono ricordato che di giorno devo fare la statuina! Portami nel cuore!
+
+[sos-8]
+Ho provato a lavarmi il cappello con il dentifricio alla fragola! Profumo di buono! Ora tocca a te lavare i dentini da campionessa!
+
+[sos-9]
+Capitano a bordo! Dal mio cannocchiale vedo una bambina stupenda che sta per svegliarsi!
+
+[sos-10]
+Ti ho lasciato un bacio magico sullo specchio! Guardati: sei bellissima quando sorridi!
+
+[sos-11]
+GALOPPA CAVALLINO! Questa banana è la mia fidata cavalcatura delle colline tropicali! Dai, mangiala a colazione!
+
+[sos-12]
+Bere tanta acqua fresca fa brillare gli occhi e dà energia per correre! Oggi beviamo insieme?
+
+[sos-13]
+Cercavo la stella cometa e sono salito sulla lampada! Che bel panorama da quassù!
+
+[sos-14]
+Ho controllato: merendina c'è, quaderni ci sono... e tanto amore per la tua giornata!
+
+[sos-15]
+Tutti a tavola! Ti ho tenuto il posto migliore per fare colazione insieme! Ti voglio bene!
