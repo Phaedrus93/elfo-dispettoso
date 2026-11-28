@@ -1927,6 +1927,7 @@
         document.addEventListener('DOMContentLoaded', async () => {
             await loadNotesFile();
             loadState();
+            ghConnect();
 
             const nameInput = document.getElementById('elf-name-input');
             nameInput.addEventListener('input', (e) => {
