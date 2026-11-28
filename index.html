@@ -636,10 +636,20 @@
                         </div>
 
                         <div id="ticket-edit-bar" class="hidden mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="text-[11px] text-amber-900"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> <strong>Correggi i testi:</strong> clicca sul testo di un biglietto e scrivi: la stampa usa subito la versione corretta (le correzioni restano in questo browser). I testi "ufficiali" stanno nel file <code>biglietti.txt</code> accanto alla pagina: per renderle definitive scarica il file aggiornato e sostituiscilo. <span id="ticket-edit-count" class="font-bold"></span> <span id="ticket-file-status" class="italic"></span></div>
+                            <div class="text-[11px] text-amber-900"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> <strong>Correggi i testi:</strong> clicca sul testo di un biglietto e scrivi: la stampa usa subito la versione corretta. Collegando GitHub (una volta sola) ogni correzione si salva da sola in <code>biglietti.txt</code> nel repository. <span id="ticket-edit-count" class="font-bold"></span> <span id="ticket-file-status" class="italic"></span></div>
                             <div class="flex flex-wrap gap-2 shrink-0">
-                                <button type="button" onclick="downloadNotesTxt()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-600 text-white hover:bg-amber-700 cursor-pointer">Scarica biglietti.txt</button>
-                                <button type="button" onclick="resetTicketEdits()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">Annulla mie correzioni</button>
+                                <button type="button" id="ticket-gh-btn" onclick="ghToggle()" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-red-700 text-white hover:bg-red-800 cursor-pointer">Collega GitHub</button>
+                                <button type="button" id="ticket-link-btn" onclick="onTicketLinkClick()" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-red-700 text-white hover:bg-red-800 cursor-pointer">Collega biglietti.txt</button>
+                                <button type="button" onclick="downloadNotesTxt()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">Scarica biglietti.txt</button>
+                                <button type="button" onclick="resetTicketEdits()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">Annulla correzioni non salvate</button>
+                            </div>
+                        </div>
+                        <div id="ticket-gh-panel" class="hidden mb-3 p-3 rounded-xl bg-white border border-amber-300 text-[11px] text-gray-700 space-y-2">
+                            <div><strong>Collega GitHub (una volta sola).</strong> Crea su GitHub un token <em>fine-grained</em> solo per questo repository con permesso <strong>Contents: Read and write</strong> (Settings &rarr; Developer settings &rarr; Fine-grained tokens), poi incollalo qui. Il token resta solo in questo browser: usalo solo su un tuo dispositivo.</div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input id="gh-repo" type="text" placeholder="utente/repository" autocomplete="off" class="flex-1 border border-gray-300 rounded-lg px-2 py-1.5 text-xs">
+                                <input id="gh-token" type="password" placeholder="Token (github_pat_...)" autocomplete="off" class="flex-1 border border-gray-300 rounded-lg px-2 py-1.5 text-xs">
+                                <button type="button" onclick="ghConnect()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-red-700 text-white hover:bg-red-800 cursor-pointer">Collega</button>
                             </div>
                         </div>
                         <div id="screen-preview-box" class="bg-gray-50 border rounded-2xl p-4 sm:p-6 min-h-[300px]"></div>
@@ -811,6 +821,233 @@
         SOS_SCENES.forEach(s => { ORIG_NOTES[s.id] = s.note; });
         // File esterno dei testi: biglietti.txt (accanto alla pagina)
         const NOTES_FILE = 'biglietti.txt';
+        const NOTES_HEADER = [
+            '# BIGLIETTI DI PASTICCIO - testi per la stampa',
+            '#',
+            '# Come si modifica:',
+            '#  - Ogni biglietto inizia con una riga tra parentesi quadre: [giorno-1] ... [giorno-24], [sos-1] ... [sos-15]',
+            "#  - Sotto la riga scrivi il testo del biglietto (puo' andare a capo, viene unito in un solo paragrafo).",
+            "#  - Scrivi {ELF} dove deve comparire il nome dell'elfo (Pasticcio o quello scelto nella pagina).",
+            '#  - Le righe che iniziano con # sono commenti e non vengono stampate.',
+            '#  - Salva il file con codifica UTF-8 (accenti e apostrofi restano corretti).',
+            "#  - Se manca un biglietto o resta vuoto, la pagina usa il testo originale incorporato.",
+            "#  - Se in pagina hai collegato questo file, le correzioni fatte sui biglietti si salvano qui in automatico.",
+            ''
+        ].join('\n') + '\n';
+
+        // Collegamento al file (File System Access API: Chrome/Edge). Le modifiche in pagina si salvano nel .txt.
+        const FS_OK = typeof window.showOpenFilePicker === 'function';
+        let notesHandle = null, notesLink = 'none', notesSavedAt = '', notesSaveError = false;
+        let notesPickerDismissed = false;
+        // Salvataggio su GitHub (pagina pubblicata su GitHub Pages): scrive biglietti.txt nel repository con l'API
+        let notesGh = false, ghSha = null, ghErrorMsg = '';
+        const GH_KEY = 'elfo_gh_config';
+        function isLocalHost() { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); }
+        function ghConf() { try { return JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch (e) { return null; } }
+        function ghGuessRepo() {
+            const h = location.hostname;
+            if (!/\.github\.io$/i.test(h)) return '';
+            const owner = h.split('.')[0];
+            const seg = location.pathname.split('/').filter(Boolean)[0];
+            const repo = (seg && !/\.html?$/i.test(seg)) ? seg : owner + '.github.io';
+            return owner + '/' + repo;
+        }
+        function ghHeaders(c, json) {
+            const h = { 'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github+json' };
+            if (json) h['Content-Type'] = 'application/json';
+            return h;
+        }
+        function ghUrl(c) { return 'https://api.github.com/repos/' + c.repo + '/contents/' + NOTES_FILE; }
+        async function ghGet(c) {
+            const r = await fetch(ghUrl(c), { headers: ghHeaders(c), cache: 'no-store' });
+            if (!r.ok) throw new Error(r.status === 401 ? 'token non valido o scaduto' : r.status === 404 ? 'repository o ' + NOTES_FILE + ' non trovato (o token senza accesso)' : 'errore GitHub ' + r.status);
+            const j = await r.json();
+            const bin = atob(String(j.content).replace(/\s/g, ''));
+            const text = new TextDecoder('utf-8').decode(Uint8Array.from(bin, ch => ch.charCodeAt(0)));
+            return { sha: j.sha, text };
+        }
+        async function ghPut(text) {
+            const c = ghConf();
+            if (!c) throw new Error('GitHub non configurato');
+            const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+            const send = () => fetch(ghUrl(c), { method: 'PUT', headers: ghHeaders(c, true), body: JSON.stringify({ message: 'Aggiorna i testi dei biglietti (dalla pagina)', content: b64, sha: ghSha }) });
+            let r = await send();
+            if (r.status === 409 || r.status === 422) { ghSha = (await ghGet(c)).sha; r = await send(); }
+            if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'il token non può scrivere (serve "Contents: Read and write")' : 'errore GitHub ' + r.status);
+            ghSha = (await r.json()).content.sha;
+        }
+        async function ghInit() {
+            const c = ghConf();
+            if (!c || !c.token || !c.repo) return false;
+            try {
+                const g = await ghGet(c);
+                ghSha = g.sha;
+                const parsed = parseNotesTxt(g.text);
+                Object.keys(parsed).forEach(k => { if (k in ORIG_NOTES) ORIG_NOTES[k] = parsed[k]; });
+                notesGh = true; notesLink = 'linked'; notesFileStatus = 'file'; ghErrorMsg = '';
+                return true;
+            } catch (e) {
+                ghErrorMsg = e.message || 'errore';
+                return false;
+            }
+        }
+        async function ghConnect() {
+            const repo = document.getElementById('gh-repo').value.trim();
+            const token = document.getElementById('gh-token').value.trim();
+            if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { showToast('Inserisci repository (utente/nome) e token', 'warning'); return; }
+            try {
+                const g = await ghGet({ repo, token });
+                localStorage.setItem(GH_KEY, JSON.stringify({ repo, token }));
+                document.getElementById('gh-token').value = '';
+                const hadEdits = Object.keys(state.noteEdits || {}).length > 0;
+                ghSha = g.sha;
+                const parsed = parseNotesTxt(g.text);
+                Object.keys(parsed).forEach(k => { if (k in ORIG_NOTES) ORIG_NOTES[k] = parsed[k]; });
+                notesGh = true; notesLink = 'linked'; notesFileStatus = 'file'; ghErrorMsg = '';
+                document.getElementById('ticket-gh-panel').classList.add('hidden');
+                refreshNotesViews();
+                if (hadEdits) flushNotesToFile();
+                showToast('GitHub collegato: le correzioni si salvano da sole', 'save');
+            } catch (e) {
+                showToast('GitHub: ' + (e.message || 'errore'), 'warning');
+            }
+        }
+        function ghToggle() {
+            if (notesGh) {
+                if (!confirm('Scollegare GitHub da questo browser? Il token viene cancellato da qui.')) return;
+                try { localStorage.removeItem(GH_KEY); } catch (e) {}
+                notesGh = false; notesLink = 'none'; ghSha = null;
+                updateTicketEditCount();
+                showToast('GitHub scollegato', 'check');
+                return;
+            }
+            const panel = document.getElementById('ticket-gh-panel');
+            const repoEl = document.getElementById('gh-repo');
+            if (!repoEl.value) repoEl.value = ghGuessRepo();
+            panel.classList.toggle('hidden');
+        }
+
+        let notesServer = false; // pagina aperta con avvia.bat: il server scrive biglietti.txt
+        async function probeNotesServer() {
+            if (!/^https?:$/.test(location.protocol)) return false;
+            try {
+                const r = await fetch('__salva', { cache: 'no-store' });
+                return r.ok && (await r.text()).trim() === 'ok';
+            } catch (e) { return false; }
+        }
+        let notesSaveTimer = null, notesWriting = false, notesWriteAgain = false;
+        function handleDb() {
+            return new Promise((res, rej) => {
+                const r = indexedDB.open('elfo-notes-handle', 1);
+                r.onupgradeneeded = () => r.result.createObjectStore('h');
+                r.onsuccess = () => res(r.result);
+                r.onerror = () => rej(r.error);
+            });
+        }
+        async function handleGet() {
+            const db = await handleDb();
+            return new Promise(res => { const q = db.transaction('h').objectStore('h').get('notes'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); });
+        }
+        async function handlePut(h) {
+            const db = await handleDb();
+            return new Promise((res, rej) => { const tx = db.transaction('h', 'readwrite'); tx.objectStore('h').put(h, 'notes'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+        }
+        async function readNotesFromHandle() {
+            const file = await notesHandle.getFile();
+            const parsed = parseNotesTxt(await file.text());
+            let n = 0;
+            Object.keys(parsed).forEach(k => { if (k in ORIG_NOTES) { ORIG_NOTES[k] = parsed[k]; n++; } });
+            return n;
+        }
+        async function initNotesHandle() {
+            if (!FS_OK) return false;
+            try {
+                const h = await handleGet();
+                if (!h) return false;
+                notesHandle = h;
+                const perm = await h.queryPermission({ mode: 'readwrite' });
+                if (perm === 'granted') {
+                    const n = await readNotesFromHandle();
+                    if (n) { notesLink = 'linked'; notesFileStatus = 'file'; return true; }
+                } else {
+                    notesLink = 'needs-permission';
+                }
+            } catch (e) {
+                notesHandle = null; notesLink = 'none';
+            }
+            return false;
+        }
+        function refreshNotesViews() {
+            applyNoteEdits();
+            renderDaysGrid();
+            renderCheatSheetTable();
+            renderSosScenes();
+            renderTicketGrids();
+            switchPreview(state.activePreview);
+        }
+        async function onTicketLinkClick() {
+            try {
+                if (notesLink === 'needs-permission' && notesHandle) {
+                    if ((await notesHandle.requestPermission({ mode: 'readwrite' })) !== 'granted') return;
+                } else {
+                    const picked = await showOpenFilePicker({ id: 'elfo-biglietti', types: [{ description: 'Testi dei biglietti', accept: { 'text/plain': ['.txt'] } }], multiple: false });
+                    if (picked[0].name.toLowerCase() !== NOTES_FILE) { showToast('Scegli il file ' + NOTES_FILE + ' (nella cartella di index.html)', 'warning'); return; }
+                    notesHandle = picked[0];
+                    if ((await notesHandle.requestPermission({ mode: 'readwrite' })) !== 'granted') { notesHandle = null; return; }
+                    await handlePut(notesHandle);
+                }
+                const hadEdits = Object.keys(state.noteEdits || {}).length > 0;
+                const n = await readNotesFromHandle();
+                notesLink = 'linked';
+                notesFileStatus = n ? 'file' : 'embedded';
+                refreshNotesViews();
+                if (hadEdits) flushNotesToFile();
+                showToast('File collegato: le correzioni si salvano da sole', 'save');
+            } catch (e) {
+                if (e && e.name === 'AbortError') { notesPickerDismissed = true; return; }
+                showToast('Non riesco a collegare il file', 'warning');
+            }
+        }
+        function scheduleNotesSave() {
+            if (notesLink !== 'linked') return;
+            clearTimeout(notesSaveTimer);
+            notesSaveTimer = setTimeout(flushNotesToFile, notesGh ? 4000 : 700);
+        }
+        async function flushNotesToFile() {
+            if (notesLink !== 'linked' || (!notesHandle && !notesServer && !notesGh)) return;
+            if (notesWriting) { notesWriteAgain = true; return; }
+            notesWriting = true;
+            try {
+                const snap = {};
+                DAYS.forEach(d => { snap['d' + d.day] = d.note; });
+                SOS_SCENES.forEach(s => { snap[s.id] = s.note; });
+                const text = buildNotesTxt();
+                if (notesGh) {
+                    await ghPut(text);
+                } else if (notesServer) {
+                    const r = await fetch(NOTES_FILE, { method: 'PUT', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text });
+                    if (!r.ok) throw new Error('put ' + r.status);
+                } else {
+                    const w = await notesHandle.createWritable();
+                    await w.write(text);
+                    await w.close();
+                }
+                Object.keys(snap).forEach(k => {
+                    ORIG_NOTES[k] = snap[k];
+                    if (state.noteEdits[k] === snap[k]) delete state.noteEdits[k];
+                });
+                saveState();
+                notesSavedAt = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+                notesSaveError = false;
+                document.querySelectorAll('#screen-preview-box .xcell.edited').forEach(c => c.classList.remove('edited'));
+            } catch (e) {
+                notesSaveError = true;
+                ghErrorMsg = (e && e.message) || '';
+            }
+            notesWriting = false;
+            updateTicketEditCount();
+            if (notesWriteAgain) { notesWriteAgain = false; flushNotesToFile(); }
+        }
         let notesFileStatus = 'embedded';
         function noteKeyFromFile(k) {
             const m = /^giorno-(\d+)$/.exec(k);
@@ -835,6 +1072,10 @@
             return out;
         }
         async function loadNotesFile() {
+            notesServer = await probeNotesServer();
+            if (notesServer) notesLink = 'linked';
+            else if (await ghInit()) return;
+            else if (await initNotesHandle()) return;
             try {
                 const res = await fetch(NOTES_FILE, { cache: 'no-cache' });
                 if (!res.ok) throw new Error('http ' + res.status);
@@ -847,7 +1088,7 @@
             }
         }
         function buildNotesTxt() {
-            let s = '# BIGLIETTI DI PASTICCIO - testi per la stampa\n# Righe [giorno-N] / [sos-N] = inizio biglietto. {ELF} = nome dell\'elfo. Righe con # = commenti. Salva in UTF-8.\n';
+            let s = NOTES_HEADER;
             DAYS.forEach(d => { s += '\n[' + noteKeyToFile('d' + d.day) + ']\n' + d.note + '\n'; });
             SOS_SCENES.forEach(x => { s += '\n[' + x.id + ']\n' + x.note + '\n'; });
             return s;
@@ -1455,7 +1696,7 @@
             const stars = t.stars
                 ? '<div class="xstars" aria-hidden="true">' + ICON('star').repeat(t.stars) + ICON('star-o').repeat(24 - t.stars) + '</div>'
                 : '';
-            return '<div class="xcell' + (t.key in (state.noteEdits || {}) ? ' edited' : '') + '"><div class="xcard' + (t.sos ? ' sos' : '') + '">'
+            return '<div class="xcell' + (notesLink !== 'linked' && t.key in (state.noteEdits || {}) ? ' edited' : '') + '"><div class="xcard' + (t.sos ? ' sos' : '') + '">'
                 + '<div class="xstripe"></div>'
                 + '<div class="xhead"><span class="xdeco">' + ICON(t.deco[0]) + '</span>'
                 + '<div class="xbadge"><b>' + t.num + '</b><small>' + t.label + '</small></div>'
@@ -1544,7 +1785,25 @@
             const n = Object.keys(state.noteEdits || {}).length;
             el.textContent = n ? '(' + n + (n === 1 ? ' biglietto modificato' : ' biglietti modificati') + ')' : '';
             const st = document.getElementById('ticket-file-status');
-            if (st) st.textContent = notesFileStatus === 'file' ? '· Testi letti da biglietti.txt' : '· biglietti.txt non letto: uso i testi incorporati';
+            const btn = document.getElementById('ticket-link-btn');
+            let msg;
+            const onWeb = /^https?:$/.test(location.protocol) && !isLocalHost();
+            if (notesLink === 'linked' && notesGh) msg = notesSaveError ? '⚠ Salvataggio su GitHub non riuscito: ' + (ghErrorMsg || 'riprova') : ('· Salvataggio automatico su GitHub attivo' + (notesSavedAt ? ' (ultimo alle ' + notesSavedAt + ', il sito si aggiorna dopo circa 1 minuto)' : ''));
+            else if (onWeb && notesLink !== 'linked') msg = ghErrorMsg ? '⚠ GitHub: ' + ghErrorMsg + '. Ricollega con "Collega GitHub".' : '· Per salvare le correzioni nel sito premi "Collega GitHub" (una volta sola)';
+            else if (notesLink === 'linked') msg = notesSaveError ? (notesServer ? '⚠ Salvataggio non riuscito: la finestra di avvia.bat è ancora aperta?' : '⚠ Salvataggio nel file non riuscito: riprova a collegare il file') : ('· Salvataggio automatico attivo' + (notesSavedAt ? ' (ultimo alle ' + notesSavedAt + ')' : ''));
+            else if (notesLink === 'needs-permission') msg = '· Clicca su un testo per riattivare il salvataggio nel file (scegli "Consenti a ogni visita" per non ripeterlo)';
+            else if (FS_OK) msg = location.protocol === 'file:' ? '· Per il salvataggio automatico apri la pagina con avvia.bat (oppure usa "Collega biglietti.txt")' : '· Salvataggio automatico non attivo: avvia la pagina con avvia.bat (oppure usa "Collega biglietti.txt")';
+            else msg = '· Questo browser non può scrivere nel file: usa Chrome o Edge, oppure "Scarica biglietti.txt"';
+            if (st) st.textContent = msg;
+            const ghBtn = document.getElementById('ticket-gh-btn');
+            if (ghBtn) {
+                ghBtn.classList.toggle('hidden', !onWeb);
+                ghBtn.textContent = notesGh ? 'Scollega GitHub' : 'Collega GitHub';
+            }
+            if (btn) {
+                btn.classList.toggle('hidden', !FS_OK || notesLink === 'linked' || onWeb);
+                btn.textContent = notesLink === 'needs-permission' ? 'Riattiva salvataggio' : 'Collega biglietti.txt';
+            }
         }
         function ticketNoteToStored(text) {
             // il nome dell'elfo torna a essere {ELF}, così cambiarlo in alto continua a funzionare
@@ -1562,8 +1821,9 @@
             applyNoteEdits();
             saveState();
             const cell = p.closest('.xcell');
-            if (cell) cell.classList.toggle('edited', key in state.noteEdits);
+            if (cell) cell.classList.toggle('edited', notesLink !== 'linked' && key in state.noteEdits);
             updateTicketEditCount();
+            scheduleNotesSave();
         }
         function resetTicketEdits() {
             const n = Object.keys(state.noteEdits || {}).length;
@@ -1592,9 +1852,24 @@
             const key = p.getAttribute('data-note-key');
             const d = DAYS.find(x => 'd' + x.day === key) || SOS_SCENES.find(x => x.id === key);
             if (d) p.textContent = applyElf(d.note); // normalizza il testo mostrato
+            if (notesGh && notesLink === 'linked') { clearTimeout(notesSaveTimer); flushNotesToFile(); }
             renderDaysGrid();
             renderCheatSheetTable();
             renderSosScenes();
+        });
+        // Riattiva il salvataggio nel file al primo clic sul testo di un biglietto (serve un gesto dell'utente)
+        document.addEventListener('click', async (e) => {
+            const p = e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]');
+            if (!p || notesLink === 'linked') return;
+            const canReactivate = notesLink === 'needs-permission' && notesHandle;
+            const canPick = false;
+            if (!canReactivate && !canPick) return;
+            const key = p.getAttribute('data-note-key');
+            await onTicketLinkClick();
+            if (notesLink === 'linked') {
+                const np = document.querySelector('#screen-preview-box .xtext p[data-note-key="' + key + '"]');
+                if (np) np.focus();
+            }
         });
         document.addEventListener('paste', (e) => {
             const p = e.target.closest && e.target.closest('#screen-preview-box .xtext p[data-note-key]');
