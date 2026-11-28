@@ -9,7 +9,7 @@
 #  - Se manca un biglietto o resta vuoto, la pagina usa il testo originale incorporato.
 
 [giorno-1]
-AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare insieme e il BARATTOLO DI LUCE: ogni mattina ci metterai una stellina e, giorno dopo giorno, si riempirà di luce! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Metti subito la stellina numero 1 nel Barattolo!
+AIUTO! Ho frenato troppo tardi e sono atterrato nella tua scarpa! Ciao Lavinia, sono {ELF}! Accendi la TV: c'è un videomessaggio segreto che Babbo Natale ha registrato proprio per te! Ti ho portato anche il CERTIFICATO DI ADOZIONE da firmare e il BARATTOLO DI LUCE: ogni mattina ci metterai dei batuffoli, giorno dopo giorno, si riempirà di colore! Ricorda la regola d'oro: non toccarmi con le mani o perdo la polvere magica! Ti lascio i primi batuffoli!
 
 [giorno-2]
 RIDI PURE! Ho fatto di testa mia e mi sono messo i guanti sui piedi! Risultato: un mega capitombolo sul tappeto! Mamma e Papà avevano ragione: ascoltare al primo richiamo fa risparmiare tante botte al sedere! Oggi facciamo a gara ad ascoltare al primo colpo? E dopo ricordati di mettere la stellina numero 2 nel Barattolo!
