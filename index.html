@@ -799,6 +799,16 @@
     <!-- JAVASCRIPT LOGIC & ENGINE                                               -->
     <!-- ======================================================================= -->
     <script>
+        // =====================================================================
+        // SALVATAGGIO AUTOMATICO SU GITHUB (facoltativo)
+        // Se compili repo e token, all'apertura la pagina si collega da sola a GitHub:
+        // modifica e salvataggio dei testi in biglietti.txt sono sempre attivi, senza pulsanti.
+        //   repo:  'utente/repository'  (se lasci vuoto, su github.io lo ricavo dall'indirizzo)
+        //   token: 'github_pat_...'     (fine-grained, solo questo repository, Contents: Read and write)
+        // ATTENZIONE: tutto ciò che scrivi qui è leggibile da chiunque apra il sito pubblicato.
+        // =====================================================================
+        const GH_CONFIG = { repo: '', token: '' };
+
         // STORAGE KEY
         const STORAGE_KEY = 'elfo_wrait_storybook_lavinia_v2';
 
@@ -848,7 +858,11 @@
         let notesGh = false, ghSha = null, ghErrorMsg = '';
         const GH_KEY = 'elfo_gh_config';
         function isLocalHost() { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); }
-        function ghConf() { try { return JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch (e) { return null; } }
+        function ghFixed() { return !!(GH_CONFIG && GH_CONFIG.token && GH_CONFIG.token.trim()); }
+        function ghConf() {
+            if (ghFixed()) return { repo: (GH_CONFIG.repo || '').trim() || ghGuessRepo(), token: GH_CONFIG.token.trim() };
+            try { return JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch (e) { return null; }
+        }
         function ghGuessRepo() {
             const h = location.hostname;
             if (!/\.github\.io$/i.test(h)) return '';
@@ -897,10 +911,8 @@
             }
         }
         async function ghConnect() {
-            // const repo = document.getElementById('gh-repo').value.trim();
-            // const token = document.getElementById('gh-token').value.trim();
-            const repo = "phaedrus93/elfo-dispettoso"
-            const token = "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"
+            const repo = document.getElementById('gh-repo').value.trim();
+            const token = document.getElementById('gh-token').value.trim();
             if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { showToast('Inserisci repository (utente/nome) e token', 'warning'); return; }
             try {
                 const g = await ghGet({ repo, token });
@@ -920,6 +932,7 @@
             }
         }
         function ghToggle() {
+            if (ghFixed()) return;
             if (notesGh) {
                 if (!confirm('Scollegare GitHub da questo browser? Il token viene cancellato da qui.')) return;
                 try { localStorage.removeItem(GH_KEY); } catch (e) {}
@@ -1701,9 +1714,7 @@
         }
         function ticketHtml(t) {
             const fs = ticketFs(t.note.length);
-            const stars = t.stars
-                ? '<div class="xstars" aria-hidden="true">' + batDots(t.stars, 24) + '</div>'
-                : '';
+            const stars = '';
             return '<div class="xcell' + (notesLink !== 'linked' && t.key in (state.noteEdits || {}) ? ' edited' : '') + '"><div class="xcard' + (t.sos ? ' sos' : '') + '">'
                 + '<div class="xstripe"></div>'
                 + '<div class="xhead"><span class="xdeco">' + ICON(t.deco[0]) + '</span>'
@@ -1797,6 +1808,7 @@
             let msg;
             const onWeb = /^https?:$/.test(location.protocol) && !isLocalHost();
             if (notesLink === 'linked' && notesGh) msg = notesSaveError ? '⚠ Salvataggio su GitHub non riuscito: ' + (ghErrorMsg || 'riprova') : ('· Salvataggio automatico su GitHub attivo' + (notesSavedAt ? ' (ultimo alle ' + notesSavedAt + ', il sito si aggiorna dopo circa 1 minuto)' : ''));
+            else if (ghFixed() && notesLink !== 'linked') msg = '⚠ Collegamento automatico a GitHub non riuscito' + (ghErrorMsg ? ': ' + ghErrorMsg : '') + ". Controlla repo e token in index.html.";
             else if (onWeb && notesLink !== 'linked') msg = ghErrorMsg ? '⚠ GitHub: ' + ghErrorMsg + '. Ricollega con "Collega GitHub".' : '· Per salvare le correzioni nel sito premi "Collega GitHub" (una volta sola)';
             else if (notesLink === 'linked') msg = notesSaveError ? (notesServer ? '⚠ Salvataggio non riuscito: la finestra di avvia.bat è ancora aperta?' : '⚠ Salvataggio nel file non riuscito: riprova a collegare il file') : ('· Salvataggio automatico attivo' + (notesSavedAt ? ' (ultimo alle ' + notesSavedAt + ')' : ''));
             else if (notesLink === 'needs-permission') msg = '· Clicca su un testo per riattivare il salvataggio nel file (scegli "Consenti a ogni visita" per non ripeterlo)';
@@ -1805,7 +1817,7 @@
             if (st) st.textContent = msg;
             const ghBtn = document.getElementById('ticket-gh-btn');
             if (ghBtn) {
-                ghBtn.classList.toggle('hidden', notesServer);
+                ghBtn.classList.toggle('hidden', notesServer || ghFixed());
                 ghBtn.textContent = notesGh ? 'Scollega GitHub' : 'Collega GitHub';
             }
             if (btn) {
@@ -1927,7 +1939,6 @@
         document.addEventListener('DOMContentLoaded', async () => {
             await loadNotesFile();
             loadState();
-            ghConnect();
 
             const nameInput = document.getElementById('elf-name-input');
             nameInput.addEventListener('input', (e) => {
